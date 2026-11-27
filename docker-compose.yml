@@ -1,0 +1,21 @@
+# Sobe um Neo4j local com os CSVs já disponíveis para o LOAD CSV.
+#   docker compose up -d
+#   Browser: http://localhost:7474  (usuário neo4j / senha musicas123)
+services:
+  neo4j:
+    image: neo4j:2026.10.2          # Community Edition
+    container_name: neo4j-musicas
+    ports:
+      - "7474:7474"                 # Neo4j Browser (HTTP)
+      - "7687:7687"                 # Bolt (cypher-shell, drivers)
+    environment:
+      NEO4J_AUTH: neo4j/musicas123  # a senha precisa ter 8+ caracteres
+      # Pasta lida pelo LOAD CSV com file:///  ->  file:///users.csv = /import/users.csv
+      NEO4J_server_directories_import: /import
+    volumes:
+      - ./data:/import              # CSVs do projeto
+      - ./cypher:/cypher:ro         # scripts .cypher (usados pelo cypher-shell)
+      - neo4j_data:/data            # banco persiste entre reinícios
+
+volumes:
+  neo4j_data:

@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="800" viewBox="0 0 1480 800" font-family="DejaVu Sans, Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="aBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4C8EDA"/></marker>
+    <marker id="aPink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#E0607E"/></marker>
+    <marker id="aPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8E5C88"/></marker>
+    <marker id="aOrange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C86A3A"/></marker>
+    <marker id="aGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4E9A57"/></marker>
+    <marker id="aGray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8A8A8A"/></marker>
+  </defs>
+
+  <rect width="1480" height="800" fill="#FFFFFF"/>
+
+  <!-- Título -->
+  <text x="740" y="48" text-anchor="middle" font-size="26" font-weight="bold" fill="#1F2328">Sistema de Recomendação de Músicas — modelo do grafo</text>
+  <text x="740" y="78" text-anchor="middle" font-size="15" fill="#6A737D">nós = entidades  ·  setas = interações com propriedades  ·  tracejado = relação derivada (calculada pelo 03_similarity)</text>
+
+  <!-- ===================== ARESTAS ===================== -->
+
+  <!-- User -FOLLOWS-> User (laço em cima) -->
+  <path d="M 130 300 C 105 170, 255 170, 230 296" fill="none" stroke="#8E5C88" stroke-width="2.5" marker-end="url(#aPurple)"/>
+  <text x="180" y="166" text-anchor="middle" font-size="15" font-weight="bold" fill="#1F2328">FOLLOWS</text>
+  <text x="180" y="186" text-anchor="middle" font-size="13" fill="#6A737D">since: date</text>
+
+  <!-- User -LISTENED-> Song -->
+  <line x1="300" y1="350" x2="566" y2="350" stroke="#4C8EDA" stroke-width="2.5" marker-end="url(#aBlue)"/>
+  <text x="433" y="302" text-anchor="middle" font-size="15" font-weight="bold" fill="#1F2328">LISTENED</text>
+  <text x="433" y="321" text-anchor="middle" font-size="13" fill="#6A737D">playCount: int</text>
+  <text x="433" y="339" text-anchor="middle" font-size="13" fill="#6A737D">lastPlayedAt: date</text>
+
+  <!-- User -LIKED-> Song -->
+  <line x1="300" y1="415" x2="566" y2="415" stroke="#E0607E" stroke-width="2.5" marker-end="url(#aPink)"/>
+  <text x="433" y="440" text-anchor="middle" font-size="15" font-weight="bold" fill="#1F2328">LIKED</text>
+  <text x="433" y="459" text-anchor="middle" font-size="13" fill="#6A737D">likedAt: date</text>
+
+  <!-- User -FOLLOWS-> Artist (curva por baixo) -->
+  <path d="M 185 480 C 190 740, 820 730, 1094 640" fill="none" stroke="#8E5C88" stroke-width="2.5" marker-end="url(#aPurple)"/>
+  <text x="560" y="724" text-anchor="middle" font-size="15" font-weight="bold" fill="#1F2328">FOLLOWS</text>
+  <text x="560" y="743" text-anchor="middle" font-size="13" fill="#6A737D">since: date</text>
+
+  <!-- Song -SIMILAR_TO-> Song (laço embaixo, tracejado) -->
+  <path d="M 640 460 C 610 590, 790 590, 760 464" fill="none" stroke="#8A8A8A" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#aGray)"/>
+  <text x="700" y="596" text-anchor="middle" font-size="15" font-weight="bold" fill="#1F2328">SIMILAR_TO</text>
+  <text x="700" y="615" text-anchor="middle" font-size="13" fill="#6A737D">jaccard: float</text>
+  <text x="700" y="633" text-anchor="middle" font-size="13" fill="#6A737D">commonListeners: int</text>
+
+  <!-- Song -HAS_GENRE-> Genre -->
+  <line x1="810" y1="320" x2="1084" y2="185" stroke="#4E9A57" stroke-width="2.5" marker-end="url(#aGreen)"/>
+  <text x="940" y="232" text-anchor="middle" font-size="15" font-weight="bold" fill="#1F2328">HAS_GENRE</text>
+
+  <!-- Song -PERFORMED_BY-> Artist -->
+  <line x1="810" y1="420" x2="1084" y2="570" stroke="#C86A3A" stroke-width="2.5" marker-end="url(#aOrange)"/>
+  <text x="975" y="470" text-anchor="middle" font-size="15" font-weight="bold" fill="#1F2328">PERFORMED_BY</text>
+
+  <!-- Genre -SUBGENRE_OF-> Genre (laço à direita) -->
+  <path d="M 1320 150 C 1420 130, 1420 225, 1326 208" fill="none" stroke="#4E9A57" stroke-width="2.5" marker-end="url(#aGreen)"/>
+  <text x="1375" y="258" text-anchor="middle" font-size="15" font-weight="bold" fill="#1F2328">SUBGENRE_OF</text>
+  <text x="1375" y="277" text-anchor="middle" font-size="13" fill="#6A737D">ex.: Grunge → Rock</text>
+
+  <!-- ===================== NÓS ===================== -->
+
+  <!-- User -->
+  <g>
+    <rect x="70" y="300" width="230" height="180" rx="10" fill="#EEF4FC" stroke="#2F6DB5" stroke-width="2"/>
+    <path d="M 70 310 a 10 10 0 0 1 10 -10 h 210 a 10 10 0 0 1 10 10 v 40 h -230 z" fill="#4C8EDA"/>
+    <text x="185" y="334" text-anchor="middle" font-size="20" font-weight="bold" fill="#FFFFFF">:User</text>
+    <text x="88" y="378" font-size="15" fill="#1F2328">userId <tspan fill="#8A8A8A" font-size="13">único</tspan></text>
+    <text x="88" y="402" font-size="15" fill="#1F2328">name</text>
+    <text x="88" y="426" font-size="15" fill="#1F2328">city</text>
+    <text x="88" y="450" font-size="15" fill="#1F2328">signupDate <tspan fill="#8A8A8A" font-size="13">date</tspan></text>
+  </g>
+
+  <!-- Song -->
+  <g>
+    <rect x="580" y="300" width="230" height="160" rx="10" fill="#FEF1EA" stroke="#C86A3A" stroke-width="2"/>
+    <path d="M 580 310 a 10 10 0 0 1 10 -10 h 210 a 10 10 0 0 1 10 10 v 40 h -230 z" fill="#F79767"/>
+    <text x="695" y="334" text-anchor="middle" font-size="20" font-weight="bold" fill="#FFFFFF">:Song</text>
+    <text x="598" y="378" font-size="15" fill="#1F2328">songId <tspan fill="#8A8A8A" font-size="13">único</tspan></text>
+    <text x="598" y="402" font-size="15" fill="#1F2328">title <tspan fill="#8A8A8A" font-size="13">índice</tspan></text>
+    <text x="598" y="426" font-size="15" fill="#1F2328">year <tspan fill="#8A8A8A" font-size="13">int</tspan></text>
+  </g>
+
+  <!-- Genre -->
+  <g>
+    <rect x="1098" y="130" width="220" height="100" rx="10" fill="#EDF7EE" stroke="#4E9A57" stroke-width="2"/>
+    <path d="M 1098 140 a 10 10 0 0 1 10 -10 h 200 a 10 10 0 0 1 10 10 v 40 h -220 z" fill="#6DBA76"/>
+    <text x="1208" y="164" text-anchor="middle" font-size="20" font-weight="bold" fill="#FFFFFF">:Genre</text>
+    <text x="1116" y="210" font-size="15" fill="#1F2328">name <tspan fill="#8A8A8A" font-size="13">único</tspan></text>
+  </g>
+
+  <!-- Artist -->
+  <g>
+    <rect x="1098" y="520" width="220" height="150" rx="10" fill="#F7EEF6" stroke="#8E5C88" stroke-width="2"/>
+    <path d="M 1098 530 a 10 10 0 0 1 10 -10 h 200 a 10 10 0 0 1 10 10 v 40 h -220 z" fill="#C990C0"/>
+    <text x="1208" y="554" text-anchor="middle" font-size="20" font-weight="bold" fill="#FFFFFF">:Artist</text>
+    <text x="1116" y="598" font-size="15" fill="#1F2328">artistId <tspan fill="#8A8A8A" font-size="13">único</tspan></text>
+    <text x="1116" y="622" font-size="15" fill="#1F2328">name <tspan fill="#8A8A8A" font-size="13">índice</tspan></text>
+    <text x="1116" y="646" font-size="15" fill="#1F2328">country</text>
+  </g>
+</svg>

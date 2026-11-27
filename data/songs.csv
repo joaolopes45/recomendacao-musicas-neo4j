@@ -1,0 +1,49 @@
+songId,title,year,artistId,genres
+s01,Tempo Perdido,1986,a01,Rock Nacional
+s02,Eduardo e Mônica,1986,a01,Rock Nacional
+s03,Pais e Filhos,1989,a01,Rock Nacional
+s04,Só os Loucos Sabem,2009,a02,Rock Nacional
+s05,Zóio de Lula,1999,a02,Rock Nacional
+s06,Equalize,2003,a03,Rock Nacional
+s07,Me Adora,2009,a03,Rock Nacional
+s08,Gostava Tanto de Você,1973,a04,Soul|MPB
+s09,Azul da Cor do Mar,1970,a04,Soul|MPB
+s10,Oceano,1989,a05,MPB
+s11,Flor de Lis,1976,a05,MPB
+s12,Drão,1982,a06,MPB
+s13,Andar com Fé,1982,a06,MPB
+s14,Aquele Abraço,1969,a06,MPB
+s15,O Leãozinho,1977,a07,MPB
+s16,Você é Linda,1983,a07,MPB
+s17,Infiel,2016,a08,Sertanejo
+s18,Todo Mundo Vai Sofrer,2019,a08,Sertanejo
+s19,Os Anjos Cantam,2015,a09,Sertanejo
+s20,Balada,2011,a10,Sertanejo
+s21,Show das Poderosas,2013,a11,Funk Carioca|Pop
+s22,Vai Malandra,2017,a11,Funk Carioca|Pop
+s23,Envolver,2021,a11,Pop|Reggaeton
+s24,Bum Bum Tam Tam,2017,a12,Funk Carioca
+s25,Diário de um Detento,1997,a13,Rap
+s26,Negro Drama,2002,a13,Rap
+s27,"Vida Loka, Parte II",2002,a13,Rap
+s28,AmarElo,2019,a14,Rap
+s29,Levanta e Anda,2013,a14,Rap
+s30,Passarinhos,2015,a14,Rap|MPB
+s31,Kenny G,2020,a15,Trap
+s32,Máquina do Tempo,2020,a15,Trap
+s33,Bohemian Rhapsody,1975,a16,Rock
+s34,Another One Bites the Dust,1980,a16,Rock
+s35,Smells Like Teen Spirit,1991,a17,Grunge
+s36,Come as You Are,1991,a17,Grunge
+s37,In the End,2000,a18,Nu Metal
+s38,Numb,2003,a18,Nu Metal
+s39,Yellow,2000,a19,Pop Rock
+s40,Viva la Vida,2008,a19,Pop Rock
+s41,Do I Wanna Know?,2013,a20,Indie Rock
+s42,505,2007,a20,Indie Rock
+s43,Blinding Lights,2019,a21,Pop|R&B
+s44,Starboy,2016,a21,Pop|R&B
+s45,Levitating,2020,a22,Pop
+s46,Don't Start Now,2019,a22,Pop
+s47,Get Lucky,2013,a23,Eletrônica|Pop
+s48,One More Time,2000,a23,Eletrônica
